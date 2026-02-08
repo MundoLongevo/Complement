@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento Fundeb - Complementações da União</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #00a5e3;
+            --accent: #ffcc00;
+            --light: #f0f7ff;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            padding: 10px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            height: 60px;
+            background-color: white;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo img {
+            height: 100%;
+        }
+        
+        .fnde-logo {
+            background-color: white;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.5rem;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .header-decoration:nth-child(2) {
+            top: auto;
+            bottom: -80px;
+            right: 30%;
+            width: 150px;
+            height: 150px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--secondary);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            color: var(--secondary);
+        }
+        
+        .intro-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            background-color: rgba(0, 165, 227, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            margin: 20px 0;
+        }
+        
+        .dedicatoria {
+            background-color: rgba(255, 204, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            margin: 20px 0;
+            font-style: italic;
+        }
+        
+        .dedicatoria strong {
+            color: var(--primary);
+        }
+        
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 15px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .question-counter {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .option:hover {
+            border-color: var(--secondary);
+            background-color: rgba(0, 165, 227, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--secondary);
+            background-color: rgba(0, 165, 227, 0.1);
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(40, 167, 69, 0.1);
+        }
+        
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .option.correct .option-letter {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .option.incorrect .option-letter {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .button {
+            padding: 14px 25px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .button:hover {
+            background-color: #002244;
+            transform: translateY(-2px);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .button.secondary {
+            background-color: var(--secondary);
+        }
+        
+        .button.secondary:hover {
+            background-color: #0088cc;
+        }
+        
+        .button.accent {
+            background-color: var(--accent);
+            color: #333;
+        }
+        
+        .button.accent:hover {
+            background-color: #e6b800;
+        }
+        
+        .button:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .medal {
+            font-size: 5rem;
+            margin: 20px 0;
+        }
+        
+        .gold {
+            color: #FFD700;
+        }
+        
+        .silver {
+            color: #C0C0C0;
+        }
+        
+        .bronze {
+            color: #CD7F32;
+        }
+        
+        .participation {
+            color: var(--secondary);
+        }
+        
+        .medal-title {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .answers-review {
+            text-align: left;
+            margin-top: 30px;
+        }
+        
+        .review-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: var(--light-gray);
+        }
+        
+        .review-item.correct {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid var(--success);
+        }
+        
+        .review-item.incorrect {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .review-answer {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        
+        .user-answer, .correct-answer {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .user-answer {
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        .correct-answer {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: var(--success);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+            
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .score-display {
+                font-size: 2.8rem;
+            }
+            
+            .medal {
+                font-size: 4rem;
+            }
+            
+            .button {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            header {
+                padding: 15px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 12px;
+            }
+            
+            .stat-box {
+                min-width: 120px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-decoration"></div>
+        <div class="header-decoration"></div>
+        <div class="logo-container">
+            <div class="logo fnde-logo">FNDE</div>
+            <div class="logo">
+                <i class="fas fa-university fa-3x" style="color: #003366;"></i>
+            </div>
+            <div class="logo">
+                <i class="fas fa-graduation-cap fa-3x" style="color: #00a5e3;"></i>
+            </div>
+        </div>
+        <h1><i class="fas fa-chalkboard-teacher"></i> Treinamento Fundeb - Complementações da União</h1>
+        <p>Lei 14.113/2020 - Para a equipe de normatização de apoio técnico ao Fundeb e ao salário educação</p>
+    </header>
+    
+    <div class="container">
+        <!-- Tela de Introdução -->
+        <div id="intro-screen" class="card">
+            <h2><i class="fas fa-info-circle"></i> Sobre este Treinamento</h2>
+            <p class="intro-text">
+                Este treinamento foi desenvolvido para capacitar a equipe do FNDE sobre as complementações da União ao Fundeb, conforme estabelecido na Lei 14.113/2020. O objetivo é aprofundar o conhecimento sobre os mecanismos de redistribuição de recursos, os critérios para cálculo das complementações e as mudanças introduzidas pela nova legislação.
+            </p>
+            
+            <div class="highlight">
+                <p><strong>Instruções:</strong></p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>O treinamento contém 30 questões de múltipla escolha sobre o tema.</li>
+                    <li>Para cada questão, selecione a alternativa que considerar correta.</li>
+                    <li>Ao final, você receberá uma pontuação e uma medalha conforme seu desempenho.</li>
+                    <li>Você poderá revisar todas as questões com o gabarito ao final do treinamento.</li>
+                </ul>
+            </div>
+            
+            <div class="dedicatoria">
+                <p>Este treinamento foi elaborado especialmente para <strong>Caroline Ferraz</strong>, Coordenadora de Normatização de Apoio Técnico ao Fundeb e ao Salário Educação, e sua equipe no FNDE.</p>
+                <p style="margin-top: 10px;">Que este material contribua para a excelência no trabalho de todos!</p>
+            </div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value">30</div>
+                    <div class="stat-label">Questões</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Níveis de Medalha</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Foco no Fundeb</div>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="button">
+                <i class="fas fa-play-circle"></i> Iniciar Treinamento
+            </button>
+        </div>
+        
+        <!-- Tela do Questionário -->
+        <div id="quiz-screen" class="card hidden">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span class="question-counter">Questão <span id="current-question">1</span> de 30</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <h2><i class="fas fa-question-circle"></i> Teste seu Conhecimento</h2>
+            <div class="question-text" id="question-text"></div>
+            
+            <div class="options-container" id="options-container">
+                <!-- As opções serão inseridas aqui via JavaScript -->
+            </div>
+            
+            <div class="controls">
+                <button id="prev-btn" class="button secondary">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </button>
+                <button id="next-btn" class="button">
+                    Próxima <i class="fas fa-arrow-right"></i>
+                </button>
+                <button id="finish-btn" class="button accent hidden">
+                    <i class="fas fa-flag-checkered"></i> Finalizar
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tela de Resultados -->
+        <div id="results-screen" class="card hidden">
+            <div class="results-container">
+                <h2><i class="fas fa-trophy"></i> Treinamento Concluído!</h2>
+                <div class="score-display" id="final-score">0/30</div>
+                
+                <div class="medal" id="medal-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                
+                <div class="medal-title" id="medal-title">Medalha de Participação</div>
+                <p id="medal-description">Você completou o treinamento sobre complementações da União ao Fundeb!</p>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Acertos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="wrong-answers">0</div>
+                        <div class="stat-label">Erros</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="percentage">0%</div>
+                        <div class="stat-label">Desempenho</div>
+                    </div>
+                </div>
+                
+                <button id="review-btn" class="button secondary">
+                    <i class="fas fa-list-check"></i> Revisar Gabarito
+                </button>
+                <button id="restart-btn" class="button">
+                    <i class="fas fa-redo"></i> Refazer Treinamento
+                </button>
+            </div>
+            
+            <div id="answers-review" class="answers-review hidden">
+                <h3><i class="fas fa-clipboard-check"></i> Gabarito das Questões</h3>
+                <!-- As revisões das questões serão inseridas aqui via JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Desenvolvido para a equipe de normatização de apoio técnico ao Fundeb e ao salário educação - FNDE</p>
+        <p>Baseado na Lei 14.113/2020 - Complementações da União ao Fundeb</p>
+    </footer>
+
+    <script>
+        // Banco de questões sobre complementações da União - Fundeb (Lei 14.113/2020)
+        const questions = [
+            {
+                question: "De acordo com a Lei 14.113/2020, qual o percentual mínimo da complementação da União ao Fundeb destinado à educação básica?",
+                options: [
+                    "100% dos recursos",
+                    "No mínimo 90% dos recursos",
+                    "No mínimo 80% dos recursos",
+                    "No mínimo 70% dos recursos"
+                ],
+                correct: 0,
+                explanation: "A Lei 14.113/2020 estabelece que 100% dos recursos da complementação da União ao Fundeb são destinados à educação básica."
+            },
+            {
+                question: "A Lei 14.113/2020 alterou a sistemática de complementação da União ao Fundeb, introduzindo um novo modelo baseado em:",
+                options: [
+                    "Valor por Aluno por Ano (VAA)",
+                    "Custo Aluno-Qualidade (CAQ)",
+                    "Índice de Desenvolvimento da Educação Básica (Ideb)",
+                    "Fundo de Manutenção e Desenvolvimento da Educação Básica (Fundeb)"
+                ],
+                correct: 0,
+                explanation: "A Lei 14.113/2020 estabeleceu um novo modelo de complementação baseado no Valor Aluno Ano Total (VAAT), anteriormente chamado de VAA (Valor por Aluno por Ano)."
+            },
+            {
+                question: "Qual foi o principal objetivo da reformulação do Fundeb pela Lei 14.113/2020?",
+                options: [
+                    "Ampliar o alcance e a equidade na distribuição de recursos",
+                    "Reduzir a participação financeira da União",
+                    "Concentrar recursos nas capitais dos estados",
+                    "Desvincular os recursos da educação básica"
+                ],
+                correct: 0,
+                explanation: "A principal meta da reformulação foi ampliar o alcance e a equidade na distribuição de recursos, garantindo maior justiça federativa."
+            },
+            {
+                question: "A complementação da União ao Fundeb, conforme a Lei 14.113/2020, deve atingir gradualmente que percentual do total do Fundo?",
+                options: [
+                    "23% até 2026",
+                    "20% até 2023",
+                    "25% até 2025",
+                    "30% até 2030"
+                ],
+                correct: 0,
+                explanation: "A Lei estabelece uma progressão da complementação da União até atingir 23% do total do Fundeb em 2026."
+            },
+            {
+                question: "Como são distribuídos os recursos da complementação da União ao Fundeb entre estados e municípios?",
+                options: [
+                    "De acordo com o número de matrículas na educação básica pública",
+                    "Por igual entre todas as unidades federativas",
+                    "Prioritariamente para os municípios mais ricos",
+                    "Com base no Produto Interno Bruto (PIB) de cada estado"
+                ],
+                correct: 0,
+                explanation: "Os recursos são distribuídos com base no número de matrículas na educação básica pública, conforme dados do censo escolar."
+            },
+            {
+                question: "A Lei 14.113/2020 tornou o Fundeb:",
+                options: [
+                    "Permanente na Constituição Federal",
+                    "Programa temporário por mais 10 anos",
+                    "Política de estado com prazo indeterminado",
+                    "Programa do governo federal com vigência de 5 anos"
+                ],
+                correct: 0,
+                explanation: "A Emenda Constitucional 108/2020, regulamentada pela Lei 14.113/2020, tornou o Fundeb permanente na Constituição Federal."
+            },
+            {
+                question: "Além da complementação principal, a Lei 14.113/2020 prevê duas complementações específicas. Quais são?",
+                options: [
+                    "VAAT e VAAF",
+                    "VAAT e FUNDEF",
+                    "VAAF e VAAR",
+                    "VAAR e FUNDEB"
+                ],
+                correct: 2,
+                explanation: "A Lei prevê as complementações VAAT (Valor Aluno Ano Total) e VAAR (Valor Aluno Ano Resultado), sendo que o VAAF (Valor Aluno Ano Federal) é um componente do VAAT."
+            },
+            {
+                question: "Qual o critério para distribuição dos recursos do VAAR (Valor Aluno Ano Resultado)?",
+                options: [
+                    "Melhoria de indicadores de atendimento e aprendizagem",
+                    "Número total de matrículas",
+                    "População em idade escolar",
+                    "Área territorial do município"
+                ],
+                correct: 0,
+                explanation: "O VAAR é distribuído com base na melhoria de indicadores de atendimento e aprendizagem com redução de desigualdades."
+            },
+            {
+                question: "Qual o percentual da complementação da União destinado ao VAAR?",
+                options: [
+                    "2,5% em 2021, chegando a 10,5% em 2026",
+                    "5% em 2021, chegando a 15% em 2026",
+                    "10% em 2021, chegando a 20% em 2026",
+                    "15% em 2021, permanecendo até 2026"
+                ],
+                correct: 0,
+                explanation: "A complementação VAAR começa com 2,5% em 2021 e aumenta gradualmente até atingir 10,5% em 2026."
+            },
+            {
+                question: "O que é o VAAF (Valor Aluno Ano Federal) no contexto da Lei 14.113/2020?",
+                options: [
+                    "Componente do VAAT para estados com baixa capacidade fiscal",
+                    "Complementação específica para educação infantil",
+                    "Recurso adicional para escolas em áreas de vulnerabilidade",
+                    "Fundo de emergência para situações de calamidade"
+                ],
+                correct: 0,
+                explanation: "O VAAF é um componente do VAAT destinado a estados com baixa capacidade fiscal, ou seja, aqueles cujo VAAT per capita é inferior à média nacional."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a educação infantil em relação aos recursos do Fundeb?",
+                options: [
+                    "Amplia o financiamento com ponderação diferenciada",
+                    "Mantém os mesmos critérios do Fundeb anterior",
+                    "Reduz a ponderação para creches em tempo integral",
+                    "Não estabelece diferenciação para a educação infantil"
+                ],
+                correct: 0,
+                explanation: "A Lei amplia o financiamento à educação infantil com ponderação diferenciada, especialmente para creches em tempo integral."
+            },
+            {
+                question: "Qual a ponderação estabelecida para alunos da educação infantil em tempo integral na Lei 14.113/2020?",
+                options: [
+                    "1,30 para creches e 1,20 para pré-escola",
+                    "1,50 para creches e 1,30 para pré-escola",
+                    "1,10 para creches e 1,05 para pré-escola",
+                    "2,00 para creches e 1,50 para pré-escola"
+                ],
+                correct: 0,
+                explanation: "A Lei estabelece ponderação de 1,30 para alunos de creches em tempo integral e 1,20 para pré-escola em tempo integral."
+            },
+            {
+                question: "A Lei 14.113/2020 prevê que percentual mínimo dos recursos do Fundeb deve ser aplicado na remuneração dos profissionais do magistério?",
+                options: [
+                    "No mínimo 70%",
+                    "No mínimo 60%",
+                    "No mínimo 50%",
+                    "No mínimo 80%"
+                ],
+                correct: 0,
+                explanation: "A Lei mantém a exigência de aplicação de no mínimo 70% dos recursos do Fundeb na remuneração dos profissionais do magistério da educação básica."
+            },
+            {
+                question: "Quais profissionais da educação, além dos professores, podem ser remunerados com recursos do Fundeb?",
+                options: [
+                    "Todos os profissionais da educação básica",
+                    "Apenas diretores e coordenadores pedagógicos",
+                    "Somente profissionais com formação superior",
+                    "Apenas aqueles em efetivo exercício na sala de aula"
+                ],
+                correct: 0,
+                explanation: "Os recursos podem ser utilizados para remuneração de todos os profissionais da educação básica em efetivo exercício."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a utilização dos recursos do Fundeb para pagamento de aposentadorias e pensões?",
+                options: [
+                    "Permite apenas em casos específicos e com limitações",
+                    "Proíbe completamente essa utilização",
+                    "Permite sem restrições",
+                    "Autoriza apenas para municípios com baixa arrecadação"
+                ],
+                correct: 0,
+                explanation: "A Lei permite o uso de recursos do Fundeb para pagamento de aposentadorias e pensões apenas nas hipóteses específicas e com as limitações estabelecidas na legislação."
+            },
+            {
+                question: "Qual o prazo para os entes federativos prestarem contas da aplicação dos recursos do Fundeb?",
+                options: [
+                    "Até 31 de março do ano subsequente",
+                    "Até 30 de abril do ano subsequente",
+                    "Até 31 de dezembro do mesmo ano",
+                    "Até 30 de junho do ano subsequente"
+                ],
+                correct: 1,
+                explanation: "Os entes federativos devem prestar contas da aplicação dos recursos do Fundeb até 30 de abril do ano subsequente ao da execução."
+            },
+            {
+                question: "A Lei 14.113/2020 estabelece penalidades para o ente que não aplicar o mínimo de recursos no financiamento da educação básica. Qual a penalidade?",
+                options: [
+                    "Suspensão da complementação da União",
+                    "Multa de 10% sobre o valor não aplicado",
+                    "Impossibilidade de receber transferências voluntárias",
+                    "Declaração de inelegibilidade para cargos públicos"
+                ],
+                correct: 0,
+                explanation: "O ente que não aplicar o mínimo de recursos na educação básica pode ter suspensa a complementação da União até a regularização."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a transparência na aplicação dos recursos do Fundeb?",
+                options: [
+                    "Determina publicação de informações em portal eletrônico",
+                    "Não estabelece regras específicas sobre transparência",
+                    "Exige apenas relatório anual ao Tribunal de Contas",
+                    "Determina publicação em diário oficial apenas"
+                ],
+                correct: 0,
+                explanation: "A Lei determina que os entes federativos publiquem em portal eletrônico oficial informações detalhadas sobre a aplicação dos recursos do Fundeb."
+            },
+            {
+                question: "O que acontece com os recursos do Fundeb não utilizados no exercício financeiro?",
+                options: [
+                    "São reprogramados para o exercício seguinte",
+                    "Retornam integralmente à União",
+                    "São convertidos em reserva de contingência",
+                    "São distribuídos aos demais entes federativos"
+                ],
+                correct: 0,
+                explanation: "Os recursos do Fundeb não utilizados no exercício financeiro devem ser reprogramados para o exercício seguinte, mantendo a finalidade educacional."
+            },
+            {
+                question: "A Lei 14.113/2020 estabelece que a complementação da União será realizada em how many parcelas anuais?",
+                options: [
+                    "10 parcelas mensais",
+                    "12 parcelas mensais",
+                    "2 parcelas semestrais",
+                    "4 parcelas trimestrais"
+                ],
+                correct: 0,
+                explanation: "A complementação da União ao Fundeb é realizada em 10 parcelas mensais, de março a dezembro."
+            },
+            {
+                question: "Qual instituição é responsável pelo cálculo e repasse das complementações da União ao Fundeb?",
+                options: [
+                    "Fundo Nacional de Desenvolvimento da Educação (FNDE)",
+                    "Ministério da Economia",
+                    "Banco Central do Brasil",
+                    "Secretaria do Tesouro Nacional"
+                ],
+                correct: 0,
+                explanation: "O FNDE é o responsável pelo cálculo, gestão e repasse das complementações da União ao Fundeb."
+            },
+            {
+                question: "A Lei 14.113/2020 estabelece que os recursos do Fundeb podem ser utilizados para:",
+                options: [
+                    "Pagamento de inativos e pensionistas da educação",
+                    "Construção de estádios esportivos",
+                    "Pagamento de publicidade institucional",
+                    "Financiamento de campanhas políticas"
+                ],
+                correct: 0,
+                explanation: "A Lei permite, em condições específicas, o uso de recursos do Fundeb para pagamento de inativos e pensionistas da educação."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a destinação de recursos para as escolas comunitárias, confessionais e filantrópicas?",
+                options: [
+                    "Permite o repasse mediante convênios específicos",
+                    "Proíbe qualquer repasse a essas instituições",
+                    "Permite apenas para escolas confessionais",
+                    "Autoriza repasse direto sem necessidade de convênio"
+                ],
+                correct: 0,
+                explanation: "A Lei permite o repasse de recursos do Fundeb para escolas comunitárias, confessionais e filantrópicas mediante convênios específicos."
+            },
+            {
+                question: "Qual a principal inovação da Lei 14.113/2020 em relação ao modelo anterior do Fundeb?",
+                options: [
+                    "Sistema híbrido de complementação (VAAT + VAAR)",
+                    "Aumento da complementação para 30%",
+                    "Extinção do Fundeb após 2026",
+                    "Centralização dos recursos na União"
+                ],
+                correct: 0,
+                explanation: "A principal inovação é o sistema híbrido de complementação, combinando o VAAT (baseado em matrículas) com o VAAR (baseado em resultados)."
+            },
+            {
+                question: "A partir de que ano o novo Fundeb, regulamentado pela Lei 14.113/2020, entrou em vigor?",
+                options: [
+                    "2021",
+                    "2020",
+                    "2022",
+                    "2023"
+                ],
+                correct: 0,
+                explanation: "O novo Fundeb entrou em vigor em 1º de janeiro de 2021, após a publicação da Lei 14.113/2020 em 25 de dezembro de 2020."
+            },
+            {
+                question: "Qual o papel do Conselho de Acompanhamento e Controle Social do Fundeb?",
+                options: [
+                    "Fiscalizar a aplicação dos recursos do Fundeb",
+                    "Definir o valor da complementação da União",
+                    "Distribuir os recursos entre os municípios",
+                    "Aprovar o orçamento da educação federal"
+                ],
+                correct: 0,
+                explanation: "O Conselho tem a função de acompanhar e controlar socialmente a aplicação dos recursos do Fundeb em cada esfera governamental."
+            },
+            {
+                question: "A Lei 14.113/2020 estabelece critérios para distribuição do VAAR considerando:",
+                options: [
+                    "Redução de desigualdades e melhoria da aprendizagem",
+                    "Número de escolas construídas",
+                    "Quantidade de professores com pós-graduação",
+                    "Área física das escolas"
+                ],
+                correct: 0,
+                explanation: "O VAAR considera principalmente a redução de desigualdades educacionais e a melhoria dos resultados de aprendizagem."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a educação de jovens e adultos (EJA)?",
+                options: [
+                    "Mantém ponderação de 0,70 para EJA integrada à educação profissional",
+                    "Estabelece ponderação de 1,0 para todas as modalidades de EJA",
+                    "Não menciona a educação de jovens e adultos",
+                    "Reduz a ponderação para EJA noturna"
+                ],
+                correct: 0,
+                explanation: "A Lei mantém a ponderação de 0,70 para alunos da EJA integrada à educação profissional, conforme modalidade específica."
+            },
+            {
+                question: "Qual o percentual máximo dos recursos do Fundeb que pode ser utilizado para pagamento de outros profissionais da educação?",
+                options: [
+                    "30%",
+                    "25%",
+                    "40%",
+                    "15%"
+                ],
+                correct: 0,
+                explanation: "Até 30% dos recursos do Fundeb podem ser utilizados para remuneração de outros profissionais da educação básica (não magistério)."
+            },
+            {
+                question: "A Lei 14.113/2020 permite a utilização de recursos do Fundeb para:",
+                options: [
+                    "Aquisição de veículos para transporte escolar",
+                    "Construção de presídios",
+                    "Pagamento de servidores da saúde",
+                    "Financiamento de obras de infraestrutura urbana"
+                ],
+                correct: 0,
+                explanation: "Os recursos do Fundeb podem ser utilizados para aquisição, manutenção e conservação de veículos para transporte escolar."
+            },
+            {
+                question: "Como a Lei 14.113/2020 trata a educação especial na distribuição de recursos?",
+                options: [
+                    "Estabelece ponderação diferenciada para alunos com deficiência",
+                    "Não menciona educação especial",
+                    "Determina recursos específicos apenas para escolas especializadas",
+                    "Estabelece que recursos devem vir apenas do governo federal"
+                ],
+                correct: 0,
+                explanation: "A Lei estabelece ponderação diferenciada para alunos com deficiência, transtornos globais do desenvolvimento e altas habilidades/superdotação."
+            }
+        ];
+
+        // Elementos da DOM
+        const introScreen = document.getElementById('intro-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const startBtn = document.getElementById('start-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQuestionElement = document.getElementById('current-question');
+        const progressFill = document.getElementById('progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+        const finalScore = document.getElementById('final-score');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const wrongAnswersElement = document.getElementById('wrong-answers');
+        const percentageElement = document.getElementById('percentage');
+        const medalIcon = document.getElementById('medal-icon');
+        const medalTitle = document.getElementById('medal-title');
+        const medalDescription = document.getElementById('medal-description');
+        const reviewBtn = document.getElementById('review-btn');
+        const answersReview = document.getElementById('answers-review');
+        const restartBtn = document.getElementById('restart-btn');
+
+        // Variáveis do jogo
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let score = 0;
+
+        // Inicialização
+        function init() {
+            currentQuestionIndex = 0;
+            userAnswers.fill(null);
+            score = 0;
+            updateProgress();
+            showQuestion();
+            
+            // Mostrar a tela de introdução
+            introScreen.classList.remove('hidden');
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            answersReview.classList.add('hidden');
+        }
+
+        // Iniciar o questionário
+        startBtn.addEventListener('click', () => {
+            introScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+        });
+
+        // Mostrar questão atual
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            
+            // Limpar opções anteriores
+            optionsContainer.innerHTML = '';
+            
+            // Criar novas opções
+            const letters = ['A', 'B', 'C', 'D'];
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Atualizar botões
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = userAnswers[currentQuestionIndex] === null;
+            
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+            
+            updateProgress();
+        }
+
+        // Selecionar uma opção
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            
+            // Remover seleção anterior
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            
+            // Adicionar seleção atual
+            options[index].classList.add('selected');
+            
+            // Habilitar próximo botão
+            nextBtn.disabled = false;
+            finishBtn.disabled = false;
+        }
+
+        // Atualizar barra de progresso
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+        }
+
+        // Próxima questão
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        });
+
+        // Questão anterior
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        });
+
+        // Finalizar questionário
+        finishBtn.addEventListener('click', showResults);
+
+        // Mostrar resultados
+        function showResults() {
+            // Calcular pontuação
+            score = 0;
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].correct) {
+                    score++;
+                }
+            }
+            
+            // Atualizar elementos de resultado
+            finalScore.textContent = `${score}/${questions.length}`;
+            correctAnswersElement.textContent = score;
+            wrongAnswersElement.textContent = questions.length - score;
+            const percentage = (score / questions.length) * 100;
+            percentageElement.textContent = `${Math.round(percentage)}%`;
+            
+            // Determinar medalha
+            let medalClass, medalText, medalDesc;
+            
+            if (percentage >= 90) { // 27 a 30 pontos
+                medalClass = 'gold';
+                medalText = 'Medalha de Ouro';
+                medalDesc = 'Excelente! Você demonstrou domínio completo sobre as complementações da União ao Fundeb.';
+            } else if (percentage >= 70) { // 21 a 26 pontos
+                medalClass = 'silver';
+                medalText = 'Medalha de Prata';
+                medalDesc = 'Muito bom! Você tem um bom conhecimento sobre as complementações da União ao Fundeb.';
+            } else if (percentage >= 50) { // 15 a 20 pontos
+                medalClass = 'bronze';
+                medalText = 'Medalha de Bronze';
+                medalDesc = 'Bom trabalho! Você conhece os conceitos básicos sobre as complementações da União ao Fundeb.';
+            } else { // menos de 15 pontos
+                medalClass = 'participation';
+                medalText = 'Medalha de Participação';
+                medalDesc = 'Você completou o treinamento! Continue estudando para aprofundar seu conhecimento sobre o Fundeb.';
+            }
+            
+            // Aplicar medalha
+            medalIcon.className = 'medal';
+            medalIcon.classList.add(medalClass);
+            medalIcon.innerHTML = `<i class="fas fa-medal"></i>`;
+            medalTitle.textContent = medalText;
+            medalDescription.textContent = medalDesc;
+            
+            // Mostrar tela de resultados
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+        }
+
+        // Mostrar revisão das respostas
+        reviewBtn.addEventListener('click', () => {
+            answersReview.classList.remove('hidden');
+            answersReview.innerHTML = '<h3><i class="fas fa-clipboard-check"></i> Gabarito das Questões</h3>';
+            
+            // Adicionar cada questão com revisão
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                const letters = ['A', 'B', 'C', 'D'];
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                reviewItem.innerHTML = `
+                    <div class="review-question">${index + 1}. ${question.question}</div>
+                    <div class="review-answer">
+                        <div><strong>Sua resposta:</strong> <span class="user-answer">${userAnswer !== null ? letters[userAnswer] : 'Não respondida'}</span></div>
+                        <div><strong>Resposta correta:</strong> <span class="correct-answer">${letters[question.correct]}</span></div>
+                    </div>
+                    <div><strong>Explicação:</strong> ${question.explanation}</div>
+                `;
+                
+                answersReview.appendChild(reviewItem);
+            });
+            
+            // Adicionar botão para voltar aos resultados
+            const backToResults = document.createElement('button');
+            backToResults.className = 'button secondary';
+            backToResults.innerHTML = '<i class="fas fa-arrow-left"></i> Voltar aos Resultados';
+            backToResults.addEventListener('click', () => {
+                answersReview.classList.add('hidden');
+            });
+            answersReview.appendChild(backToResults);
+        });
+
+        // Reiniciar treinamento
+        restartBtn.addEventListener('click', init);
+
+        // Inicializar o app
+        init();
+    </script>
+</body>
+</html>
